@@ -2135,6 +2135,3 @@ html {
     font-size: 14px;
   }
 }
-
-.hp-project__info h3 a { color: inherit; text-decoration-color: transparent; text-underline-offset: 0.16em; }
-.hp-project__info h3 a:hover, .hp-project__info h3 a:focus-visible { text-decoration-color: currentColor; }

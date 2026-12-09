@@ -129,3 +129,9 @@
 .fl-page .fl-play[hidden] {display:none;}
 .fl-page #first-light,.fl-page :is(#selected-work,#nole-protein,#host-os) {scroll-margin-top:18px;}
 .fl-page .fl-home-card:has(h3):not(a):hover {border-color:var(--fl-rule);}
+/* This scope starts below the retained original homepage scroll sequence. */
+.fl-below-hero .fl-motion-section {background:radial-gradient(ellipse at 80% 58%,#15294872,transparent 65%);}
+.fl-motion-grid {display:grid;grid-template-columns:minmax(185px,.55fr) minmax(0,1.45fr);align-items:center;gap:clamp(24px,6vw,90px);}
+.fl-motion-copy h2 {margin:8px 0 16px;}
+.fl-motion-copy > p:last-child {color:var(--fl-muted);max-width:34ch;}
+@media(max-width:760px){.fl-motion-grid{grid-template-columns:minmax(0,1fr);}}
