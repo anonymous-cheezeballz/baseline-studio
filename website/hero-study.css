@@ -31,3 +31,17 @@
 @media(prefers-reduced-motion:reduce) and (max-aspect-ratio:3/2) {
   .hero-study-scene {background-size:contain;}
 }
+
+/* One backdrop behind the homepage sections and footer; keep the component rims. */
+.home-page .fl-page.fl-below-hero {
+  background:radial-gradient(ellipse 78% 330px at 14% calc(100% - 210px),#19273b9c,transparent 100%),var(--fl-black) !important;
+}
+.home-page .fl-below-hero :is(.fl-section,.fl-home-cta,.fl-footer) {
+  background:transparent;
+  border-block:0;
+}
+.home-page .fl-below-hero .fl-footer {box-shadow:none;}
+.hero-study-scene::after {
+  content:"";position:absolute;inset:auto 0 0;height:clamp(72px,16svh,175px);pointer-events:none;
+  background:linear-gradient(to bottom,#08090b00,#08090b35 41%,#08090bc4 76%,#08090b 100%);
+}
