@@ -1,0 +1,12 @@
+/* Shared portfolio layout, taken from the approved Nole page. */
+.project-page-intro {padding:clamp(42px,6vw,76px) 0 clamp(27px,4vw,42px);background:radial-gradient(ellipse at 24% 0,var(--project-glow,#53371b63),transparent 68%);}
+.project-page-intro h1 {font-size:clamp(3rem,7.7vw,7rem);line-height:.94;letter-spacing:-.067em;margin:0;}
+.project-page-intro p {margin:clamp(15px,2vw,25px) 0 0;color:var(--fl-muted);font-size:clamp(1rem,1.5vw,1.18rem);line-height:1.62;max-width:51ch;}
+.project-gallery-section + .project-gallery-section {margin-top:clamp(20px,4vw,54px);}
+.project-screens {display:grid;grid-template-columns:minmax(0,3.5fr) minmax(0,1fr);gap:clamp(12px,2vw,24px);align-items:start;}
+.project-screens figure {margin:0;min-width:0;}
+.project-screens img {display:block;width:100%;height:auto;border:1px solid var(--project-rim,#403725);border-radius:10px;background:#111;}
+@media(max-width:650px) {
+  .project-screens {grid-template-columns:minmax(0,1fr);}
+  .project-screens .project-desktop-only {display:none;}
+}

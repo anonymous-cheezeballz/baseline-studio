@@ -1,19 +1,8 @@
-.host-project-intro {
-  padding:clamp(36px,6vw,74px) 0 clamp(24px,4vw,42px);
-  background:radial-gradient(ellipse at 24% 0,#234a3773,transparent 68%);
-}
-.host-project-lockup {display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);align-items:center;gap:clamp(20px,5vw,80px);}
-.host-project-brand {
-  display:grid;place-items:center;margin:0;padding:clamp(21px,3vw,36px);
-  background:#f3eee3;border-radius:12px;border:1px solid #f8f3e7;
-}
-.host-project-brand img {display:block;width:100%;max-width:304px;height:auto;}
-.host-project-intro p {margin:0;color:var(--fl-white);font-size:clamp(1.08rem,2vw,1.55rem);line-height:1.48;max-width:36ch;}
-.host-project-frame {
-  margin:0;padding:clamp(7px,1.6vw,20px);border:1px solid #526b5e;border-radius:14px;
-  background:linear-gradient(155deg,#20332b,#10151b 65%);box-shadow:inset 0 1px #d1edd72e;
-}
-.host-project-frame img {display:block;width:100%;height:auto;border-radius:6px;}
+/* Host OS accents the shared layout without changing its spacing or type. */
+.host-project {--project-glow:#234a3773;--project-rim:#40594a;}
+.host-project-identity {padding-bottom:clamp(38px,6vw,76px);}
+.host-project-brand {display:grid;place-items:center;margin:0;max-width:340px;padding:clamp(18px,2.6vw,28px);background:#f3eee3;border:1px solid #f8f3e7;border-radius:10px;}
+.host-project-brand img {display:block;width:100%;height:auto;}
 .host-project-caption {margin:10px 0 0;font-size:.86rem;line-height:1.45;color:var(--fl-muted);}
 .host-project-workflow {padding:clamp(38px,6vw,76px) 0;}
 .host-project-workflow h2 {margin:0 0 20px;font-size:clamp(1.85rem,4vw,3.1rem);line-height:1.05;letter-spacing:-.045em;}
@@ -22,6 +11,5 @@
 .host-project-steps h3 {margin:0 0 8px;font-size:1.16rem;line-height:1.2;}
 .host-project-steps p {margin:0;color:var(--fl-muted);line-height:1.55;}
 @media(max-width:680px) {
-  .host-project-lockup,.host-project-steps {grid-template-columns:minmax(0,1fr);}
-  .host-project-brand {max-width:370px;}
+  .host-project-steps {grid-template-columns:minmax(0,1fr);}
 }

@@ -1,12 +1,1 @@
-.nole-intro {padding:clamp(42px,6vw,76px) 0 clamp(27px,4vw,42px);background:radial-gradient(ellipse at 24% 0,#53371b63,transparent 68%);}
-.nole-intro h1 {font-size:clamp(3rem,7.7vw,7rem);line-height:.94;letter-spacing:-.067em;margin:0;}
-.nole-intro p {margin:clamp(15px,2vw,25px) 0 0;color:var(--fl-muted);font-size:clamp(1rem,1.5vw,1.18rem);line-height:1.62;max-width:51ch;}
 .nole-gallery {padding-bottom:clamp(38px,6vw,80px);}
-.nole-gallery-section + .nole-gallery-section {margin-top:clamp(20px,4vw,54px);}
-.nole-screens {display:grid;grid-template-columns:minmax(0,3.5fr) minmax(0,1fr);gap:clamp(12px,2vw,24px);align-items:start;}
-.nole-screens figure {margin:0;min-width:0;}
-.nole-screens img {display:block;width:100%;height:auto;border:1px solid #403725;border-radius:10px;background:#111;}
-@media(max-width:650px) {
-  .nole-screens {grid-template-columns:minmax(0,1fr);}
-  .nole-screens .nole-desktop {display:none;}
-}
