@@ -14,18 +14,18 @@
 .hero-study-intro p {margin-top:15px;max-width:53ch;color:var(--fl-muted);line-height:1.65;}
 .hero-study-intro .fl-actions {margin-top:20px;}
 @media (prefers-reduced-motion:no-preference) {
-  .hero-study.hp-hero-sequence.is-active::after {content:"";display:block;height:min(100svh,900px);}
-  .hero-study.is-active .hp-hero-pin {position:sticky;top:0;}
+  .hero-study.hp-hero-sequence.can-scrub::after {content:"";display:block;height:min(100svh,900px);}
+  .hero-study.can-scrub .hp-hero-pin {position:sticky;top:0;}
 }
 @media(max-aspect-ratio:3/2) {
   /* Keep both light bars and the entire wordmark in the narrow composition. */
   .hero-study-scene :is(.hero-study-video,.hero-study-poster) {object-fit:contain;}
 }
 @media(max-width:760px) {
-  .hero-study.hp-hero-sequence.is-active::after {height:min(76svh,600px);}
+  .hero-study.hp-hero-sequence.can-scrub::after {height:min(76svh,600px);}
 }
 @media(prefers-reduced-motion:reduce) {
-  .hero-study-scene {background:url('./assets/portfolio/first-light/still.jpg') center/cover no-repeat;}
+  .hero-study-scene {background:url('./assets/hero/first-light-approved-ending.jpg') center/cover no-repeat;}
   .hero-study-scene :is(.hero-study-video,.hero-study-poster) {display:none;}
 }
 @media(prefers-reduced-motion:reduce) and (max-aspect-ratio:3/2) {
