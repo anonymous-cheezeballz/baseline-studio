@@ -1,6 +1,5 @@
-/* First Light study: one moving light on an otherwise still, dark stage. */
+/* First Light: the studio’s original film, controlled by native page scroll. */
 .hero-study {
-  --sweep:-36%; --energy:.34; --scatter:.72;
   background:#08090b; isolation:isolate;
 }
 .hero-study.hp-hero-sequence::after {content:none;}
@@ -28,33 +27,15 @@
 .hero-study-actions .hero-study-primary:hover {border-color:#a9caff;}
 .hero-study-actions .hero-study-work:hover {text-decoration:underline;text-underline-offset:4px;}
 .hero-study-scene {
-  position:relative;isolation:isolate;min-width:0;aspect-ratio:1.4;
-  --light-map:linear-gradient(90deg,transparent 30%,#2458c62a 43%,#69a8ff9e 49%,#e1f0ff 51%,#528dff80 54%,transparent 66%);
+  position:relative;isolation:isolate;min-width:0;aspect-ratio:16/9;
+  -webkit-mask-image:radial-gradient(ellipse 68% 77% at center,#000 63%,transparent 100%);
+  mask-image:radial-gradient(ellipse 68% 77% at center,#000 63%,transparent 100%);
 }
-.hero-study-ground {
-  position:absolute;inset:47% 0 4%;opacity:var(--scatter);
-  background:radial-gradient(ellipse at 50% 75%,#2364e940 0%,#17396322 32%,transparent 65%);
-  transform:translateX(calc(var(--sweep) * .42)); pointer-events:none;
-}
-.hero-study-tube {
-  position:absolute;z-index:2;left:50%;top:11%;height:74%;width:1px;
-  background:linear-gradient(transparent,#76aaff 16%,#dbeaff 30% 66%,#6c9fff 84%,transparent);
-  opacity:var(--scatter);
-  left:calc(50% + var(--sweep) * .78);
-  box-shadow:0 0 10px #5099ffd0,0 0 35px 3px #2f6bff42;
-}
-.hero-study-mark {
-  position:absolute;inset:0 3%;background:linear-gradient(180deg,#c7d9f6,#6391d3 70%,#324c78);
-  -webkit-mask:url('./assets/images/White logo.svg') center/contain no-repeat;
-  mask:url('./assets/images/White logo.svg') center/contain no-repeat;
-  opacity:calc(.4 + .6 * var(--energy));
-}
-.hero-study-mark::after {
-  content:"";position:absolute;inset:0 -17%;
-  background:var(--light-map);transform:translateX(var(--sweep));opacity:var(--scatter);
-}
+.hero-study-scene :is(.hero-study-video,.hero-study-poster) {position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;}
+.hero-study-video {opacity:0;}
+.hero-study.is-active .hero-study-video {opacity:1;}
 @media (prefers-reduced-motion:no-preference) {
-  .hero-study.hp-hero-sequence.is-active::after {content:"";display:block;height:min(50svh,420px);}
+  .hero-study.hp-hero-sequence.is-active::after {content:"";display:block;height:min(96svh,850px);}
   .hero-study.is-active .hp-hero-pin {position:sticky;top:0;}
 }
 @media(max-width:760px) {
@@ -63,9 +44,9 @@
   .hero-study-copy .hp-hero__title {font-size:clamp(2.45rem,9vw,3.8rem);}
   .hero-study-copy .hp-hero__lede {margin-top:17px;}
   .hero-study-actions {margin-top:18px;}
-  .hero-study-scene {aspect-ratio:1.8;max-width:480px;width:100%;justify-self:center;}
-  .hero-study.hp-hero-sequence.is-active::after {height:min(38svh,310px);}
+  .hero-study-scene {aspect-ratio:16/9;max-width:480px;width:100%;justify-self:center;}
+  .hero-study.hp-hero-sequence.is-active::after {height:min(68svh,530px);}
 }
 @media(prefers-reduced-motion:reduce) {
-  .hero-study {--sweep:22%;--energy:.89;--scatter:.4;}
+  .hero-study-video {display:none;}
 }
