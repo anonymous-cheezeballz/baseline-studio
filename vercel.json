@@ -25,11 +25,6 @@
       "permanent": false
     },
     {
-      "source": "/work/host-os.html",
-      "destination": "/#host-os",
-      "permanent": false
-    },
-    {
       "source": "/work/first-light.html",
       "destination": "/#first-light",
       "permanent": false
