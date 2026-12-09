@@ -2,7 +2,10 @@
   const stage = document.querySelector(".hero-study");
   const pin = stage?.querySelector(".hp-hero-pin");
   const scene = stage?.querySelector(".hero-study-scene");
-  if (!stage || !pin || !scene) return;
+  const manifest = scene?.querySelector("#mobile-hero-frames");
+  const assets = [...(manifest?.content.querySelectorAll("[data-src]") ?? [])]
+    .map(item => item.dataset.src);
+  if (!stage || !pin || !scene || assets.length !== 6) return;
 
   const phone = matchMedia("(max-width: 760px), (max-height: 540px) and (hover: none) and (pointer: coarse)");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -16,7 +19,7 @@
   if (!context) return;
   scene.append(canvas);
 
-  const assets = 6, perStrip = 12, last = assets * perStrip - 1;
+  const perStrip = 12, last = assets.length * perStrip - 1;
   const clamp = x => Math.min(1, Math.max(0, x));
   const eligible = () => phone.matches && !reduced.matches && !saveData();
   let strips = null, loading = false, failed = false, pending = 0, visibleFrame = -1;
@@ -52,7 +55,7 @@
     if (!pending && strips && eligible() && !document.hidden) pending = requestAnimationFrame(update);
   };
 
-  function strip(i) {
+  function strip(url) {
     return new Promise((resolve, reject) => {
       const img = new Image();
       const timer = setTimeout(() => reject(new Error("Image load exceeded budget")), 7000);
@@ -69,7 +72,7 @@
         clearTimeout(timer);
         reject(new Error("Frame strip unavailable"));
       };
-      img.src = new URL(`assets/hero/mobile-scroll/strip-${i}.webp`, document.baseURI).href;
+      img.src = new URL(url, document.baseURI).href;
     });
   }
 
@@ -83,7 +86,7 @@
     if (strips) { queue(); return; }
     if (loading || failed || document.hidden) return;
     loading = true;
-    Promise.all(Array.from({length:assets}, (_, i) => strip(i + 1))).then(loaded => {
+    Promise.all(assets.map(strip)).then(loaded => {
       strips = loaded;
       queue();
     }).catch(() => {
