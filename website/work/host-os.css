@@ -1,12 +1,27 @@
 .host-project-intro {
-  padding:clamp(42px,6vw,76px) 0 clamp(27px,4vw,42px);
+  padding:clamp(36px,6vw,74px) 0 clamp(24px,4vw,42px);
   background:radial-gradient(ellipse at 24% 0,#234a3773,transparent 68%);
 }
-.host-project-intro h1 {font-size:clamp(3rem,7.7vw,7rem);line-height:.94;letter-spacing:-.067em;margin:0;}
-.host-project-intro p {margin:clamp(15px,2vw,25px) 0 0;color:var(--fl-muted);font-size:clamp(1rem,1.5vw,1.18rem);line-height:1.62;max-width:52ch;}
-.host-project-media {padding-bottom:clamp(38px,6vw,80px);}
+.host-project-lockup {display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);align-items:center;gap:clamp(20px,5vw,80px);}
+.host-project-brand {
+  display:grid;place-items:center;margin:0;padding:clamp(21px,3vw,36px);
+  background:#f3eee3;border-radius:12px;border:1px solid #f8f3e7;
+}
+.host-project-brand img {display:block;width:100%;max-width:304px;height:auto;}
+.host-project-intro p {margin:0;color:var(--fl-white);font-size:clamp(1.08rem,2vw,1.55rem);line-height:1.48;max-width:36ch;}
 .host-project-frame {
   margin:0;padding:clamp(7px,1.6vw,20px);border:1px solid #526b5e;border-radius:14px;
   background:linear-gradient(155deg,#20332b,#10151b 65%);box-shadow:inset 0 1px #d1edd72e;
 }
 .host-project-frame img {display:block;width:100%;height:auto;border-radius:6px;}
+.host-project-caption {margin:10px 0 0;font-size:.86rem;line-height:1.45;color:var(--fl-muted);}
+.host-project-workflow {padding:clamp(38px,6vw,76px) 0;}
+.host-project-workflow h2 {margin:0 0 20px;font-size:clamp(1.85rem,4vw,3.1rem);line-height:1.05;letter-spacing:-.045em;}
+.host-project-steps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none;}
+.host-project-steps li {padding:clamp(16px,2vw,24px);border:1px solid #324940;border-radius:12px;background:linear-gradient(145deg,#1a2a22,#10151a 80%);}
+.host-project-steps h3 {margin:0 0 8px;font-size:1.16rem;line-height:1.2;}
+.host-project-steps p {margin:0;color:var(--fl-muted);line-height:1.55;}
+@media(max-width:680px) {
+  .host-project-lockup,.host-project-steps {grid-template-columns:minmax(0,1fr);}
+  .host-project-brand {max-width:370px;}
+}
