@@ -1,0 +1,35 @@
+/* First Light is the whole viewport; no copy sits over the final shot. */
+.hero-study {background:#08090b;isolation:isolate;}
+.hero-study.hp-hero-sequence::after {content:none;}
+.hero-study .hp-hero-pin {position:relative;}
+.hero-study-stage {position:relative;min-height:100vh;min-height:100svh;overflow:clip;background:#08090b;}
+.hero-study-sr {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.hero-study-scene,.hero-study-scene :is(.hero-study-video,.hero-study-poster) {
+  position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;
+}
+.hero-study-scene :is(.hero-study-video,.hero-study-poster) {object-fit:cover;}
+.hero-study-video {opacity:0;}
+.hero-study.is-active .hero-study-video {opacity:1;}
+.hero-study .site-header {background:linear-gradient(#08090bd9,#08090b00);}
+.hero-study-intro {padding:clamp(56px,8vw,116px) 0;background:#08090b;}
+.hero-study-intro .hp-hero__row {display:block;min-height:0;padding-block:0;}
+.hero-study-intro .hp-hero__main {max-width:62ch;}
+.hero-study-intro .hp-hero__lede {max-width:53ch;}
+@media (prefers-reduced-motion:no-preference) {
+  .hero-study.hp-hero-sequence.can-scrub::after {content:"";display:block;height:min(100svh,900px);}
+  .hero-study.can-scrub .hp-hero-pin {position:sticky;top:0;}
+}
+@media(max-aspect-ratio:3/2) {
+  /* Keep both light bars and the entire wordmark in the narrow composition. */
+  .hero-study-scene :is(.hero-study-video,.hero-study-poster) {object-fit:contain;}
+}
+@media(max-width:760px) {
+  .hero-study.hp-hero-sequence.can-scrub::after {height:min(76svh,600px);}
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero-study-scene {background:url('./assets/hero/first-light-approved-ending.jpg') center/cover no-repeat;}
+  .hero-study-scene :is(.hero-study-video,.hero-study-poster) {display:none;}
+}
+@media(prefers-reduced-motion:reduce) and (max-aspect-ratio:3/2) {
+  .hero-study-scene {background-size:contain;}
+}

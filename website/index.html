@@ -22,7 +22,7 @@
     <!-- Styles -->
     <link rel="stylesheet" href="./style.css" />
     <link rel="stylesheet" href="./home.css?v=editorial-projects-1" />
-    <link rel="preload" as="image" href="./assets/images/Desk%20Hero%20Image.png" fetchpriority="high" />
+    <link rel="stylesheet" href="./first-light-hero.css" />
   
 <link rel="icon" type="image/svg+xml" href="./assets/images/Black%20logo.svg">
 <meta property="og:type" content="website">
@@ -35,7 +35,7 @@
   <body class="home-page">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="hp-hero-sequence">
+    <div class="hp-hero-sequence hero-study">
     <div class="hp-hero-pin">
     <header class="site-header">
       <div class="container header-inner">
@@ -61,10 +61,21 @@
       </div>
     </header>
 
-    <!-- Hero -->
-    <section class="hp-hero hp-hero--desk" aria-labelledby="hp-hero-title">
-      <video class="hp-hero__video" data-src="./assets/hero/Hero%20Animation.mp4"
-        muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+    <!-- First Light: the film is the entire visual hero. -->
+    <section class="hero-study-stage" aria-label="First Light">
+      <div class="hero-study-scene" aria-hidden="true">
+        <img class="hero-study-poster" src="./assets/hero/first-light-approved-opening.jpg" width="1280" height="720" alt="" fetchpriority="high">
+        <video class="hero-study-video" width="1440" height="810" preload="auto" muted playsinline tabindex="-1">
+          <source data-src="./assets/hero/first-light-approved-mobile.mp4" media="(max-width: 760px)" type="video/mp4">
+          <source data-src="./assets/hero/first-light-approved.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+    </div>
+    </div>
+
+    <main id="main" class="hp-editorial">
+      <section class="hero-study-intro" aria-labelledby="hp-hero-title">
       <div class="container hp-hero__row">
         <div class="hp-hero__main">
           <p class="hp-hero__eyebrow">BRAND &nbsp;/&nbsp; WEB &nbsp;/&nbsp; CONTENT</p>
@@ -81,12 +92,7 @@
           </div>
         </div>
       </div>
-    </section>
-
-    </div>
-    </div>
-
-    <main id="main" class="hp-editorial">
+      </section>
       <section class="hp-section hp-services hp-services--editorial" aria-labelledby="hp-services-title">
         <div class="container hp-editorial__heading">
           <h2 id="hp-services-title">Services</h2>
@@ -201,5 +207,6 @@
 
     <!-- Scripts -->
     <script src="./script.js?v=editorial-projects-1" defer></script>
-  </body>
+  <script src="./first-light-hero.js" defer></script>
+</body>
 </html>
