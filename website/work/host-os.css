@@ -1,7 +1,8 @@
 /* Host OS accents the shared layout without changing its spacing or type. */
 .host-project {--project-glow:#234a3773;--project-rim:#40594a;}
-.host-project-identity {padding-bottom:clamp(38px,6vw,76px);}
-.host-project-brand {display:grid;place-items:center;margin:0;max-width:340px;padding:clamp(18px,2.6vw,28px);background:#f3eee3;border:1px solid #f8f3e7;border-radius:10px;}
+.host-project .host-project-screenshot {grid-template-columns:minmax(0,1fr);}
+.host-project-identity {padding-top:clamp(30px,5vw,68px);}
+.host-project-brand {display:grid;place-items:center;margin:0;max-width:560px;padding:clamp(22px,3.2vw,42px);background:#f3eee3;border:1px solid #f8f3e7;border-radius:10px;}
 .host-project-brand img {display:block;width:100%;height:auto;}
 .host-project-caption {margin:10px 0 0;font-size:.86rem;line-height:1.45;color:var(--fl-muted);}
 .host-project-workflow {padding:clamp(38px,6vw,76px) 0;}
