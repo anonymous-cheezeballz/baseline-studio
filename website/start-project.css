@@ -1,0 +1,9 @@
+/* Keep navigation in view when a Start a Project link jumps to the form. */
+.start-project-page.fl-page .site-header {
+  position: sticky;
+  top: 0;
+}
+
+.start-project-page :is(#main, #start-project-form) {
+  scroll-margin-top: 88px;
+}
