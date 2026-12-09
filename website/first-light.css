@@ -135,3 +135,29 @@
 .fl-motion-copy h2 {margin:8px 0 16px;}
 .fl-motion-copy > p:last-child {color:var(--fl-muted);max-width:34ch;}
 @media(max-width:760px){.fl-motion-grid{grid-template-columns:minmax(0,1fr);}}
+
+/* Selected Work: image and color respond without moving the grid or hero. */
+.fl-work-grid .fl-card-body {display:flex;flex:1;flex-direction:column;}
+.fl-work-grid .fl-card-cta {display:inline-flex;align-items:center;gap:7px;padding-top:16px;margin-top:auto;font-size:.84rem;font-weight:600;color:#dceaff;}
+.fl-work-grid .fl-card-cta span {display:inline-block;}
+.fl-work-grid a.fl-home-card:focus-visible {border-color:var(--fl-project-rim);}
+@media (hover:hover) and (pointer:fine) {
+  .fl-page .fl-work-grid .fl-home-card {
+    transition:border-color 220ms ease,box-shadow 240ms ease,transform 260ms cubic-bezier(.2,.7,.2,1);
+  }
+  .fl-work-grid .fl-thumb img,.fl-work-grid .fl-card-cta span {
+    transition:transform 320ms cubic-bezier(.2,.7,.2,1);
+  }
+  .fl-page .fl-work-grid .fl-home-card:is(:hover,:focus-within) {
+    border-color:var(--fl-project-rim);
+    box-shadow:0 10px 28px #0007,inset 0 1px var(--fl-project-rim);
+  }
+  .fl-work-grid .fl-home-card:is(:hover,:focus-within) img {transform:scale(1.045);}
+  .fl-work-grid a.fl-home-card:is(:hover,:focus-visible) {transform:translateY(-4px);}
+  .fl-work-grid .fl-home-card:is(:hover,:focus-within) .fl-card-cta span {transform:translateX(3px);}
+}
+@media (prefers-reduced-motion:reduce) {
+  .fl-page .fl-work-grid .fl-home-card,.fl-work-grid .fl-thumb img,.fl-work-grid .fl-card-cta span {
+    transition:none!important;transform:none!important;
+  }
+}
