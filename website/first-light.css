@@ -123,3 +123,9 @@
 .fl-page .work-index a:is(:hover,:focus-visible) .work-index__name {color:var(--fl-blue);}
 .fl-page .work-intro__lede {font-size:clamp(1.04rem,2vw,1.35rem);}
 .fl-page .work-index__meta {font-size:.77rem;}
+.fl-film-frame {position:relative;}
+.fl-film-frame video {display:block;width:100%;height:auto;aspect-ratio:16/9;}
+.fl-page .fl-play {position:absolute;left:14px;bottom:14px;z-index:2;}
+.fl-page .fl-play[hidden] {display:none;}
+.fl-page #first-light,.fl-page :is(#selected-work,#nole-protein,#host-os) {scroll-margin-top:18px;}
+.fl-page .fl-home-card:has(h3):not(a):hover {border-color:var(--fl-rule);}

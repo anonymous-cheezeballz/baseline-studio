@@ -20,18 +20,38 @@
   ],
   "redirects": [
     {
+      "source": "/portfolio.html",
+      "destination": "/#selected-work",
+      "permanent": false
+    },
+    {
+      "source": "/work/nole-protein.html",
+      "destination": "/#nole-protein",
+      "permanent": false
+    },
+    {
+      "source": "/work/host-os.html",
+      "destination": "/#host-os",
+      "permanent": false
+    },
+    {
+      "source": "/work/first-light.html",
+      "destination": "/#first-light",
+      "permanent": false
+    },
+    {
       "source": "/work/northline.html",
-      "destination": "/portfolio.html",
+      "destination": "/#selected-work",
       "permanent": false
     },
     {
       "source": "/work/halden.html",
-      "destination": "/portfolio.html",
+      "destination": "/#selected-work",
       "permanent": false
     },
     {
       "source": "/work/juniper.html",
-      "destination": "/portfolio.html",
+      "destination": "/#selected-work",
       "permanent": false
     }
   ]
