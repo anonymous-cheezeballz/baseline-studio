@@ -1,52 +1,33 @@
-/* First Light: the studio’s original film, controlled by native page scroll. */
-.hero-study {
-  background:#08090b; isolation:isolate;
-}
+/* First Light is the whole viewport; no copy sits over the final shot. */
+.hero-study {background:#08090b;isolation:isolate;}
 .hero-study.hp-hero-sequence::after {content:none;}
 .hero-study .hp-hero-pin {position:relative;}
-.hero-study-stage {
-  min-height:100svh;display:grid;align-items:center;
-  padding:clamp(112px,14vh,160px) 0 clamp(48px,9vh,90px); overflow:clip;
-  background:radial-gradient(ellipse at 73% 55%,#101a2d 0%,#0a1019 35%,#08090b 68%);
+.hero-study-stage {position:relative;min-height:100vh;min-height:100svh;overflow:clip;background:#08090b;}
+.hero-study-sr {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.hero-study-scene,.hero-study-scene :is(.hero-study-video,.hero-study-poster) {
+  position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;
 }
-.hero-study-stage > .hero-study-layout {
-  width:min(1180px,calc(100% - 96px));max-width:none;margin-inline:auto;
-  display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(20px,3.5vw,60px);align-items:center;
-}
-.hero-study-copy {position:relative;z-index:1;}
-.hero-study-copy .hp-hero__title {color:#f4f6fa;max-width:none;width:auto;font-size:clamp(3rem,5.4vw,5.5rem);line-height:.98;letter-spacing:-.063em;font-weight:680;margin:0;}
-.hero-study-copy .hp-hero__accent {color:inherit;}
-.hero-study-copy .hp-hero__lede {width:auto;max-width:42ch;margin:25px 0 0;color:#b2bdce;font-size:clamp(1rem,1.45vw,1.16rem);line-height:1.6;}
-.hero-study-actions {display:flex;gap:10px 23px;align-items:center;flex-wrap:wrap;margin-top:26px;}
-.hero-study-actions a {display:inline-flex;min-height:44px;align-items:center;gap:9px;color:#e4ebfa;font-size:.91rem;text-decoration:none;}
-.hero-study-actions a:focus-visible {outline:2px solid #b7d6ff;outline-offset:4px;}
-.hero-study-actions .hero-study-primary {
-  padding:0 15px;border:1px solid #526789;border-radius:9px;
-  background:linear-gradient(155deg,#263751,#151c29 74%);box-shadow:inset 0 1px #e0ecff28,0 8px 20px #0005;
-}
-.hero-study-actions .hero-study-primary:hover {border-color:#a9caff;}
-.hero-study-actions .hero-study-work:hover {text-decoration:underline;text-underline-offset:4px;}
-.hero-study-scene {
-  position:relative;isolation:isolate;min-width:0;aspect-ratio:16/9;
-  -webkit-mask-image:radial-gradient(ellipse 68% 77% at center,#000 63%,transparent 100%);
-  mask-image:radial-gradient(ellipse 68% 77% at center,#000 63%,transparent 100%);
-}
-.hero-study-scene :is(.hero-study-video,.hero-study-poster) {position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;}
+.hero-study-scene :is(.hero-study-video,.hero-study-poster) {object-fit:cover;}
 .hero-study-video {opacity:0;}
 .hero-study.is-active .hero-study-video {opacity:1;}
+.hero-study .site-header {background:linear-gradient(#08090bd9,#08090b00);}
+.hero-study-intro p {margin-top:15px;max-width:53ch;color:var(--fl-muted);line-height:1.65;}
+.hero-study-intro .fl-actions {margin-top:20px;}
 @media (prefers-reduced-motion:no-preference) {
-  .hero-study.hp-hero-sequence.is-active::after {content:"";display:block;height:min(96svh,850px);}
+  .hero-study.hp-hero-sequence.is-active::after {content:"";display:block;height:min(100svh,900px);}
   .hero-study.is-active .hp-hero-pin {position:sticky;top:0;}
 }
+@media(max-aspect-ratio:3/2) {
+  /* Keep both light bars and the entire wordmark in the narrow composition. */
+  .hero-study-scene :is(.hero-study-video,.hero-study-poster) {object-fit:contain;}
+}
 @media(max-width:760px) {
-  .hero-study-stage {padding:105px 0 35px;align-items:start;}
-  .hero-study-stage > .hero-study-layout {width:calc(100% - 36px);grid-template-columns:minmax(0,1fr);gap:12px;}
-  .hero-study-copy .hp-hero__title {font-size:clamp(2.45rem,9vw,3.8rem);}
-  .hero-study-copy .hp-hero__lede {margin-top:17px;}
-  .hero-study-actions {margin-top:18px;}
-  .hero-study-scene {aspect-ratio:16/9;max-width:480px;width:100%;justify-self:center;}
-  .hero-study.hp-hero-sequence.is-active::after {height:min(68svh,530px);}
+  .hero-study.hp-hero-sequence.is-active::after {height:min(76svh,600px);}
 }
 @media(prefers-reduced-motion:reduce) {
-  .hero-study-video {display:none;}
+  .hero-study-scene {background:url('./assets/portfolio/first-light/still.jpg') center/cover no-repeat;}
+  .hero-study-scene :is(.hero-study-video,.hero-study-poster) {display:none;}
+}
+@media(prefers-reduced-motion:reduce) and (max-aspect-ratio:3/2) {
+  .hero-study-scene {background-size:contain;}
 }

@@ -16,8 +16,10 @@
     const bounds = stage.getBoundingClientRect();
     const travel = Math.max(1, bounds.height - pin.getBoundingClientRect().height);
     const progress = clamp(-bounds.top / travel);
-    // Reserve the last stretch of scroll for the film's finished wordmark.
-    const time = clamp(progress / .94) * Math.max(0, video.duration - 2 / 30);
+    // Get through the opening move sooner; give the wide reveal room to settle.
+    const story = progress < .36 ? .50 * progress / .36
+      : progress < .87 ? .50 + .50 * (progress - .36) / .51 : 1;
+    const time = clamp(story) * Math.max(0, video.duration - 2 / 30);
     if (Number.isFinite(time) && Math.abs(video.currentTime - time) > 1 / 60) video.currentTime = time;
   }
 
