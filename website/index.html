@@ -22,7 +22,7 @@
     <!-- Styles -->
     <link rel="stylesheet" href="./style.css" />
     <link rel="stylesheet" href="./home.css?v=editorial-projects-1" />
-    <link rel="preload" as="image" href="./assets/images/Desk%20Hero%20Image.png" fetchpriority="high" />
+    <link rel="stylesheet" href="./hero-study.css" />
   
 <link rel="icon" type="image/svg+xml" href="./assets/images/Black%20logo.svg">
 <meta property="og:type" content="website">
@@ -36,7 +36,7 @@
   <body class="home-page">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="hp-hero-sequence">
+    <div class="hp-hero-sequence hero-study">
     <div class="hp-hero-pin">
     <header class="site-header">
       <div class="container header-inner">
@@ -63,12 +63,9 @@
     </header>
 
     <!-- Hero -->
-    <section class="hp-hero hp-hero--desk" aria-labelledby="hp-hero-title">
-      <video class="hp-hero__video" data-src="./assets/hero/Hero%20Animation.mp4"
-        muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
-      <div class="container hp-hero__row">
-        <div class="hp-hero__main">
-          <p class="hp-hero__eyebrow">BRAND &nbsp;/&nbsp; WEB &nbsp;/&nbsp; CONTENT</p>
+    <section class="hero-study-stage" aria-labelledby="hp-hero-title">
+      <div class="container hero-study-layout">
+        <div class="hero-study-copy">
           <h1 id="hp-hero-title" class="hp-hero__title">
             Ideas built for<br />
             <span class="hp-hero__accent">what’s next.</span>
@@ -76,10 +73,15 @@
           <p class="hp-hero__lede">Baseline Studio is a creative studio for ambitious
             businesses. We build brands, websites, and content
             systems that look exceptional and actually work.</p>
-          <div class="hp-hero__actions">
-            <a class="hp-btn" href="./start-project.html">Start a project <span aria-hidden="true">→</span></a>
-            <a class="hp-link" href="#selected-work">View our work <span aria-hidden="true">→</span></a>
+          <div class="hero-study-actions">
+            <a class="hero-study-primary" href="./start-project.html">Start a project <span aria-hidden="true">→</span></a>
+            <a class="hero-study-work" href="#selected-work">View our work <span aria-hidden="true">↓</span></a>
           </div>
+        </div>
+        <div class="hero-study-scene" aria-hidden="true">
+          <div class="hero-study-ground"></div>
+          <div class="hero-study-tube"></div>
+          <div class="hero-study-mark"></div>
         </div>
       </div>
     </section>
@@ -103,4 +105,4 @@
 <section class="fl-section fl-home-cta" aria-labelledby="closing-title"><div class="container"><h2 id="closing-title">Tell us what you’re working on.</h2><p>We’ll help you make the way your business shows up match the quality of the work behind it.</p><div class="fl-actions"><a class="fl-lens" href="./start-project.html#start-project-form">Start a project</a><a class="fl-text-link" href="./about.html">About the studio</a></div></div></section>
 </main>
 <footer class="site-footer fl-footer"><div class="container"><p>© Baseline Studio 2026</p><nav aria-label="Footer"><a href="#selected-work">Work</a><a href="./about.html">About</a><a href="./start-project.html#start-project-form">Start a project</a></nav></div></footer></div>
-<script src="./script.js?v=editorial-projects-1" defer></script><script src="./first-light-player.js" defer></script></body></html>
+<script src="./script.js?v=editorial-projects-1" defer></script><script src="./first-light-player.js" defer></script><script src="./hero-study.js" defer></script></body></html>
