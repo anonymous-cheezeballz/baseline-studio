@@ -21,9 +21,6 @@
   /* Keep both light bars and the entire wordmark in the narrow composition. */
   .hero-study-scene :is(.hero-study-video,.hero-study-poster) {object-fit:contain;}
 }
-@media(max-width:760px) {
-  .hero-study.hp-hero-sequence.can-scrub::after {height:min(76svh,600px);}
-}
 @media(prefers-reduced-motion:reduce) {
   .hero-study-scene {background:url('./assets/hero/first-light-approved-ending.jpg') center/cover no-repeat;}
   .hero-study-scene :is(.hero-study-video,.hero-study-poster) {display:none;}
@@ -57,4 +54,18 @@
     border-color:#526f9e;
     box-shadow:0 9px 24px #0005,0 0 18px #2f6bff20;
   }
+}
+
+
+/* On phones keep the complete frame, the menu, and actual content in easy reach.
+   Do not leave a pinned runway that depends on Safari preloading a paused movie. */
+@media (max-width:760px), (max-height:540px) and (hover:none) and (pointer:coarse) {
+  .hero-study.hp-hero-sequence.can-scrub::after {content:none;display:none;height:0;}
+  .hero-study.can-scrub .hp-hero-pin {position:relative;top:auto;}
+  .hero-study .site-header {position:relative;inset:auto;background:#08090b;}
+  .hero-study-stage {min-height:0;height:auto;aspect-ratio:16/9;max-height:52svh;}
+  .hero-study-scene {background:#08090b url('./assets/hero/first-light-approved-ending.jpg') center/contain no-repeat;}
+  .hero-study-scene :is(.hero-study-video,.hero-study-poster) {display:none;}
+  .hero-study-scene::after {height:18%;background:linear-gradient(transparent,#08090b);}
+  .hero-study-intro {padding-block:clamp(28px,8vw,48px) clamp(35px,9vw,58px);}
 }

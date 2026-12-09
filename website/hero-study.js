@@ -5,6 +5,7 @@
   if (!stage || !pin || !video) return;
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const compact = matchMedia("(max-width: 760px), (max-height: 540px) and (hover: none) and (pointer: coarse)");
   const clamp = x => Math.max(0, Math.min(1, x));
   let frame = 0;
   let ready = false;
@@ -12,7 +13,7 @@
 
   function draw() {
     frame = 0;
-    if (!ready || failed || reduced.matches || document.hidden || video.seeking) return;
+    if (!ready || failed || compact.matches || reduced.matches || document.hidden || video.seeking) return;
     const bounds = stage.getBoundingClientRect();
     const travel = Math.max(1, bounds.height - pin.getBoundingClientRect().height);
     const progress = clamp(-bounds.top / travel);
@@ -23,9 +24,9 @@
     if (Number.isFinite(time) && Math.abs(video.currentTime - time) > 1 / 60) video.currentTime = time;
   }
 
-  const queue = () => { if (!frame && ready && !failed && !reduced.matches && !document.hidden) frame = requestAnimationFrame(draw); };
+  const queue = () => { if (!frame && ready && !failed && !compact.matches && !reduced.matches && !document.hidden) frame = requestAnimationFrame(draw); };
   function mode() {
-    const enabled = !reduced.matches && !failed;
+    const enabled = !compact.matches && !reduced.matches && !failed;
     stage.classList.toggle("can-scrub", enabled);
     stage.classList.toggle("is-active", enabled && ready);
     if (enabled && !video.getAttribute("src")) {
@@ -47,5 +48,6 @@
   addEventListener("pageshow", mode);
   document.addEventListener("visibilitychange", queue);
   reduced.addEventListener("change", mode);
+  compact.addEventListener("change", mode);
   mode();
 })();
