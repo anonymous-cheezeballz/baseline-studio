@@ -69,3 +69,16 @@
   .hero-study-scene::after {height:18%;background:linear-gradient(transparent,#08090b);}
   .hero-study-intro {padding-block:clamp(28px,8vw,48px) clamp(35px,9vw,58px);}
 }
+
+/* Compact phone scroll effect. The poster and unpinned flow remain the fallback. */
+.hero-study-mobile-canvas {display:none;}
+@media (max-width:760px) and (prefers-reduced-motion:no-preference),
+       (max-height:540px) and (hover:none) and (pointer:coarse) and (prefers-reduced-motion:no-preference) {
+  .hero-study.hp-hero-sequence.mobile-frames-ready::after {
+    content:"";display:block;height:clamp(178px,32svh,238px);
+  }
+  .hero-study.mobile-frames-ready .hp-hero-pin {position:sticky;top:0;}
+  .hero-study.mobile-frames-ready .hero-study-mobile-canvas {
+    display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;
+  }
+}
