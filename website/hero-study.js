@@ -26,8 +26,8 @@
 
   const queue = () => { if (!frame && ready && !failed && !compact.matches && !reduced.matches && !document.hidden) frame = requestAnimationFrame(draw); };
   function mode() {
-    const enabled = !compact.matches && !reduced.matches && !failed;
-    stage.classList.toggle("can-scrub", enabled);
+    const enabled = !compact.matches && !reduced.matches && !navigator.connection?.saveData && !failed;
+    stage.classList.toggle("can-scrub", enabled && ready);
     stage.classList.toggle("is-active", enabled && ready);
     if (enabled && !video.getAttribute("src")) {
       const requested = [...video.querySelectorAll("source[data-src]")]

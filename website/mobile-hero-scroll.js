@@ -1,11 +1,11 @@
 (() => {
   const stage = document.querySelector(".hero-study");
-  const pin = stage?.querySelector(".hp-hero-pin");
   const scene = stage?.querySelector(".hero-study-scene");
+  const pin = stage?.querySelector(".hp-hero-pin");
   const manifest = scene?.querySelector("#mobile-hero-frames");
   const assets = [...(manifest?.content.querySelectorAll("[data-src]") ?? [])]
     .map(item => item.dataset.src);
-  if (!stage || !pin || !scene || assets.length !== 6) return;
+  if (!stage || !scene || !pin || assets.length !== 6) return;
 
   const phone = matchMedia("(max-width: 760px), (max-height: 540px) and (hover: none) and (pointer: coarse)");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -39,15 +39,17 @@
     if (!eligible() || !strips || document.hidden) return;
     const bounds = stage.getBoundingClientRect();
     if (!stage.classList.contains("mobile-frames-ready")) {
-      // Don't add scroll distance in front of someone who's already reading.
-      if (bounds.top < -Math.min(96, pin.offsetHeight / 3)) return;
+      // Start painting only while the camera is still in view.
+      if (bounds.top < -Math.min(96, scene.offsetHeight / 3)) return;
       paint(0);
       stage.classList.add("mobile-frames-ready");
     }
+    // Measure the actual sticky runway, not the height of the picture.
+    // Finish before it releases so the complete mark is visible on screen.
     const travel = Math.max(1, stage.offsetHeight - pin.offsetHeight);
     const progress = clamp(-bounds.top / travel);
-    const story = progress < .36 ? .50 * progress / .36
-      : progress < .92 ? .50 + .50 * (progress - .36) / .56 : 1;
+    const story = progress < .28 ? .50 * progress / .28
+      : progress < .68 ? .50 + .50 * (progress - .28) / .40 : 1;
     paint(Math.round(last * clamp(story)));
   }
 

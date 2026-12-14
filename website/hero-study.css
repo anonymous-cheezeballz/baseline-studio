@@ -1,9 +1,8 @@
-/* First Light is the whole viewport; no copy sits over the final shot. */
+/* First Light opens the homepage. The poster remains behind the moving layer. */
 .hero-study {background:#08090b;isolation:isolate;}
 .hero-study.hp-hero-sequence::after {content:none;}
 .hero-study .hp-hero-pin {position:relative;}
 .hero-study-stage {position:relative;min-height:100vh;min-height:100svh;overflow:clip;background:#08090b;}
-.hero-study-sr {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 .hero-study-scene,.hero-study-scene :is(.hero-study-video,.hero-study-poster) {
   position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;
 }
@@ -11,8 +10,6 @@
 .hero-study-video {opacity:0;}
 .hero-study.is-active .hero-study-video {opacity:1;}
 .hero-study .site-header {background:linear-gradient(#08090bd9,#08090b00);}
-.hero-study-intro p {margin-top:15px;max-width:53ch;color:var(--fl-muted);line-height:1.65;}
-.hero-study-intro .fl-actions {margin-top:20px;}
 @media (prefers-reduced-motion:no-preference) {
   .hero-study.hp-hero-sequence.can-scrub::after {content:"";display:block;height:min(100svh,900px);}
   .hero-study.can-scrub .hp-hero-pin {position:sticky;top:0;}
@@ -23,7 +20,7 @@
 }
 @media(prefers-reduced-motion:reduce) {
   .hero-study-scene {background:url('./assets/hero/first-light-approved-ending.jpg') center/cover no-repeat;}
-  .hero-study-scene :is(.hero-study-video,.hero-study-poster) {display:none;}
+  .hero-study-scene .hero-study-video {display:none;}
 }
 @media(prefers-reduced-motion:reduce) and (max-aspect-ratio:3/2) {
   .hero-study-scene {background-size:contain;}
@@ -63,22 +60,59 @@
   .hero-study.hp-hero-sequence.can-scrub::after {content:none;display:none;height:0;}
   .hero-study.can-scrub .hp-hero-pin {position:relative;top:auto;}
   .hero-study .site-header {position:relative;inset:auto;background:#08090b;}
-  .hero-study-stage {min-height:0;height:auto;aspect-ratio:16/9;max-height:52svh;}
-  .hero-study-scene {background:#08090b url('./assets/hero/first-light-approved-ending.jpg') center/contain no-repeat;}
-  .hero-study-scene :is(.hero-study-video,.hero-study-poster) {display:none;}
+  .hero-study-stage {min-height:0;height:auto;}
+  .hero-study-scene {position:relative;aspect-ratio:16/9;height:auto;background:#08090b url('./assets/hero/first-light-approved-ending.jpg') center/contain no-repeat;}
+  .hero-study-scene .hero-study-video {display:none;}
   .hero-study-scene::after {height:18%;background:linear-gradient(transparent,#08090b);}
-  .hero-study-intro {padding-block:clamp(28px,8vw,48px) clamp(35px,9vw,58px);}
 }
 
-/* Compact phone scroll effect. The poster and unpinned flow remain the fallback. */
+/* Keep the compact hero visible until the full reveal lands. Only pin when frames are ready. */
 .hero-study-mobile-canvas {display:none;}
 @media (max-width:760px) and (prefers-reduced-motion:no-preference),
        (max-height:540px) and (hover:none) and (pointer:coarse) and (prefers-reduced-motion:no-preference) {
   .hero-study.hp-hero-sequence.mobile-frames-ready::after {
-    content:"";display:block;height:clamp(178px,32svh,238px);
+    content:"";display:block;height:clamp(155px, 44vw, 205px);
   }
-  .hero-study.mobile-frames-ready .hp-hero-pin {position:sticky;top:0;}
+  .hero-study.mobile-frames-ready .hp-hero-pin {
+    position:sticky;top:0;z-index:1;
+  }
   .hero-study.mobile-frames-ready .hero-study-mobile-canvas {
     display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;
   }
+}
+
+/* Keep the camera frame intact. Its lower-right floor is clear of the subject. */
+.hero-study-offer {
+  position: absolute;
+  z-index: 1;
+  right: clamp(24px, 4.45vw, 80px);
+  bottom: clamp(22px, 5svh, 64px);
+  width: min(39%, 570px);
+}
+.hero-study-offer h1 {
+  margin: 0;
+  font: 600 clamp(1.65rem, 3vw, 3.25rem)/1.06 Inter, system-ui, sans-serif;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  color: #f4f6fa;
+}
+.hero-study-offer .fl-actions { margin-top: 18px; }
+
+@media (max-width:760px), (max-height:540px) and (hover:none) and (pointer:coarse) {
+  .hero-study-offer { position: relative; inset: auto; width: auto; padding: 24px 24px 32px; }
+  .hero-study-offer h1 { font-size: clamp(1.8rem, 7.2vw, 2.5rem); max-width: 26ch; }
+}
+
+
+/* Desktop offer follows the full camera frame, before Selected work. */
+@media (min-width: 761px) {
+  .hero-study-stage > .hero-study-scene { position: relative; height: 100vh; height: 100svh; }
+  .hero-study-stage > .hero-study-offer {
+    position: relative; inset: auto; width: auto;
+    padding: clamp(24px, 4vw, 56px) clamp(24px, 4.45vw, 80px);
+  }
+}
+@media (min-width: 761px) and (max-height: 540px) and (hover: none) and (pointer: coarse) {
+  .hero-study-stage > .hero-study-scene { height: auto; }
+  .hero-study-stage > .hero-study-offer { padding: 24px 24px 32px; }
 }
