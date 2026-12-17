@@ -13,3 +13,14 @@
 @media(max-width:680px) {
   .host-project-steps {grid-template-columns:minmax(0,1fr);}
 }
+
+.host-project-review {border-top:1px solid #324940;}
+.host-project-review-copy {max-width:58ch;margin:0 0 24px;color:var(--fl-muted);line-height:1.55;}
+.host-project-review-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px);max-width:850px;}
+.host-project-review-grid figure {min-width:0;margin:0;}
+.host-project-review-grid img {display:block;width:100%;height:auto;border-radius:8px;}
+.host-project-review-grid figcaption {margin-top:10px;font-size:1rem;font-weight:650;}
+.host-project-review-note {margin:18px 0 0;color:var(--fl-muted);font-size:.875rem;}
+@media(max-width:600px) {
+  .host-project-review-grid {grid-template-columns:minmax(0,1fr);gap:22px;}
+}
