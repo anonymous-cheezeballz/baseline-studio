@@ -7,11 +7,25 @@ const db=window.STUDIO_DATA; if(!db)return;
 const C=(x,a,b)=>Math.max(a,Math.min(b,x)), S=(a,b,x)=>{let t=C((x-a)/(b-a),0,1);return t*t*(3-2*t)};
 let mode='', wantFrame=0, pics=new Map(), fetches=new Set(), warmed=new Set(), queued=false, progress=0, forced=null, shown=null, returnTo=0;
 const stop={entry:0,work:.70,sign:1}, hd=()=>viewport.clientHeight,w=()=>viewport.clientWidth;
+// Add scroll distance around the laptop without snapping, pausing, or intercepting gestures.
+const scrollMax=()=>Math.max(1,D.documentElement.scrollHeight-D.documentElement.clientHeight);
+function scrollFraction(t){
+ return desktop.matches?t:(t+.4*S(.56,.83,t))/1.4;
+}
+function cameraProgress(){
+ const raw=C(scrollY/scrollMax(),0,1);
+ if(desktop.matches||raw===0||raw===1)return raw;
+ let lo=0,hi=1;
+ for(let n=0;n<14;n++){
+  const mid=(lo+hi)/2;
+  if(scrollFraction(mid)<raw)lo=mid;else hi=mid;
+ }
+ return (lo+hi)/2;
+}
 const resource=(f)=>window.STUDIO_EMBEDDED?.[f]||f;
 const list=(part)=>db[mode][part];
 function size(){
  const m=landscape.matches?'wide':'phone';
- D.documentElement.dataset.snap=String(!desktop.matches);
  if(m===mode)return;
  mode=m;shown=null;pics=new Map();fetches=new Set();warmed=new Set();
  poster.src=resource(mode+'-poster.jpg');motion.dataset.active='false';
@@ -98,7 +112,7 @@ function activeScreen(pts,n,on){
 function paint(){
  size();queued=false;
  const H=hd(),W=w(),small=!desktop.matches,still=reduced.matches, prev=progress;
- progress=still?(forced??0):C(scrollY/Math.max(1,D.documentElement.scrollHeight-H),0,1);
+ progress=still?(forced??0):cameraProgress();
  const desired=nearest(progress),records=frames(),ratio=db[mode].ratio,first=desired===0;wantFrame=desired;
  if(first){motion.dataset.active='false';shown=null;currentPhase=0;}
  else {
@@ -158,7 +172,6 @@ function paint(){
  D.body.dataset.mode=mode;D.body.dataset.progress=progress.toFixed(4);D.body.dataset.part='continuous';D.body.dataset.frame=String(i);D.body.dataset.screen=screenB?JSON.stringify(screenB):'';
 }
 function schedule(){if(!queued){queued=true;requestAnimationFrame(paint)}}
-let jumpTimer;
 function go(key){
  if(!(key in stop))return;
  let target=stop[key];
@@ -171,20 +184,7 @@ function go(key){
   });if(fit)target=fit.t;
  }
  if(reduced.matches){forced=target;schedule()}
- else if(!desktop.matches){
-  const rail=D.querySelector('.rail'), index={entry:0,work:1,sign:2}[key];
-  clearTimeout(jumpTimer);D.documentElement.classList.add('studio-jump');
-  void D.documentElement.offsetHeight;
-  // Drop the previously snapped element before explicit navigation, so the
-  // browser cannot re-snap to the old stop when native snapping is restored.
-  rail.replaceChildren(...Array.from({length:3},()=>D.createElement('i')));
-  function jump(){scrollTo({top:rail.children[index].offsetTop,behavior:'instant'});schedule()}
-  jump();
-  jumpTimer=setTimeout(()=>{
-   jump();
-   D.documentElement.classList.remove('studio-jump');schedule();
-  },240);
- }else{scrollTo({top:target*Math.max(1,D.documentElement.scrollHeight-hd()),behavior:'instant'});schedule()}
+ else{scrollTo({top:scrollFraction(target)*scrollMax(),behavior:'instant'});schedule()}
 }
 D.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();go(a.dataset.go)}});
 const records={

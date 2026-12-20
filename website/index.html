@@ -97,17 +97,9 @@ a.foot,a.foot:visited,footer.micro a,footer.micro a:visited{color:#b1c9ff}
 .brand{display:flex;align-items:center;min-height:44px}
 .brand img{display:block;width:clamp(114px,34vw,159px);height:auto;filter:drop-shadow(0 2px 5px #0009)}
 @media not all and (min-width:760px) and (min-aspect-ratio:6/5){
- @media(prefers-reduced-motion:no-preference){
-  html[data-snap="true"]:not(.studio-jump){scroll-snap-type:y mandatory}
-  html.studio-jump{overflow-y:hidden;overscroll-behavior-y:none}
-  .rail{position:relative}
-  .rail i{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start}
-  .rail i:first-child{top:0}
-  .rail i:nth-child(2){top:104.3svh;scroll-snap-stop:always}
-  .rail i:last-child{top:149svh}
- }
+ @media(prefers-reduced-motion:no-preference){.rail{height:309svh}}
 }
-/* Keep the camera stop and the laptop's work list separately scrollable. */
+/* The work list scrolls independently of the page. */
 .screen .screen-inner{height:100%;display:flex;flex-direction:column;min-height:0;padding-bottom:11px}
 .screen .screen-top,.screen .screen-heading{flex:none}
 .screen .screen-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0}
@@ -166,7 +158,7 @@ dialog[data-kind="project"] .glass-band{background:#101011}
 <section class="copy outro" id="outro" data-on="false" inert><span id="sign" hidden></span><h2>Sign off like<br>you mean it.</h2><button type="button" class="primary" data-sheet="quote">Get a quote</button></section>
 <a id="step" class="foot" href="#work" data-go="work"><span aria-hidden="true">↓</span> Enter the studio</a>
 <footer class="micro" id="contact" data-on="false" inert><button type="button" class="quiet-link" data-guide="pricing">Pricing &amp; FAQ</button><a href="mailto:ben@baselinestudiodesign.com">Email</a><a href="https://www.instagram.com/baseline_studio_design/" rel="noopener noreferrer" target="_blank">Instagram</a></footer>
-</main><div class="rail" aria-hidden="true"><i></i><i></i><i></i></div>
+</main><div class="rail" aria-hidden="true"></div>
 <dialog id="studioGuide" aria-labelledby="guideTitle">
 <header class="guide-head"><div class="guide-heading"><h2 id="guideTitle">Pricing &amp; project guide</h2><button type="button" class="close-icon" id="closeGuide" aria-label="Close studio guide">×</button></div>
 <nav class="guide-menu" aria-label="Studio guide"><button type="button" class="quiet-link" data-guide-jump="pricing">Pricing</button><button type="button" class="quiet-link" data-guide-jump="process">Process</button><button type="button" class="quiet-link" data-guide-jump="about">About</button><button type="button" class="quiet-link" data-guide-jump="faq">FAQ</button></nav></header>
