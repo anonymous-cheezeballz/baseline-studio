@@ -1,109 +1,198 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Baseline Studio</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Make your logo move. Baseline Studio creates custom logo animations for Reels, videos, and websites, from $125."><link rel="canonical" href="https://www.baselinestudiodesign.com/"><title>Enter the studio · Baseline Studio</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#111820;color:#edf1f7;color-scheme:dark;font:16px/1.44 system-ui,-apple-system,sans-serif}body{overflow-x:clip}button,a{font:inherit;color:inherit}button{cursor:pointer}a{text-underline-offset:.23em}a:focus-visible,button:focus-visible{outline:2px solid #bdd2ff;outline-offset:4px}
+:root{--blue:#2f6bff;--blue-ink:#91b2ff;--white:#edf1f7}
+.world{position:fixed;inset:0;width:100%;height:100svh;overflow:hidden;isolation:isolate;background:#151b22}
+.vision,.vision img{position:absolute;display:block}.vision{inset:0}.vision img{inset:auto;left:var(--ix,0px);top:var(--iy,0px);width:var(--iw,100%);height:var(--ih,100%);object-fit:cover}.vision img[data-active="false"]{visibility:hidden}
+.shadows{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#080e16ae 0%,transparent 15%,transparent 42%,#0b111850 64%,#0a1018ed 100%);opacity:var(--shade,.88)}
+.top{position:absolute;z-index:8;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:max(14px,env(safe-area-inset-top)) clamp(18px,4vw,64px) 0;gap:16px;min-height:54px}
+.brand{font-size:13px;font-weight:720;letter-spacing:.075em;text-transform:uppercase;text-decoration:none;text-shadow:0 2px 8px #000}.nav{display:flex;align-items:center;gap:20px;font-size:12px}.nav a{font-weight:620;text-decoration:none;text-shadow:0 2px 8px #000;min-height:44px;display:flex;align-items:center}
+.nav button{font-weight:640;border:1px solid #5886ff;background:#0f1729db;color:var(--white);padding:8px 12px;min-height:44px;border-radius:2px}
+.copy{position:absolute;z-index:5;left:0;top:0;transform-origin:left top;width:min(605px,calc(100vw - 36px));opacity:0;pointer-events:none;text-shadow:0 3px 20px #000b}
+.copy[data-on="true"]{pointer-events:auto}.lead{opacity:1;left:18px;top:51%}.label{display:block;color:var(--blue-ink);font-size:11px;letter-spacing:.14em;font-weight:720;text-transform:uppercase}
+h1,h2{font-weight:590;letter-spacing:-.058em;line-height:.96;margin:.13em 0 .17em}h1{font-size:clamp(41px,9vw,80px)}p{margin:.46em 0 .78em;color:#e6ebf1}.lead p{font-size:clamp(13px,2.3vw,17px);max-width:34ch}.rate{color:#b7caff;font-weight:670;white-space:nowrap}
+.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.primary,.secondary{border-radius:2px;font-size:13px;font-weight:670;min-height:44px;padding:9px 14px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}.primary{background:var(--blue);border:1px solid #7195ff;color:#fff;text-shadow:none}.secondary{border:0;border-bottom:1px solid #8caeff;background:#0b111842;color:#eef3fa;padding-inline:10px}
+.screen{position:absolute;left:0;top:0;transform-origin:0 0;z-index:4;width:480px;height:317px;overflow:hidden;background:linear-gradient(145deg,#182740,#0d1626);border:1px solid #6a88b460;color:#f1f5fa;box-shadow:inset 0 0 19px #0a1220;opacity:0;pointer-events:none;contain:layout paint style}.screen[data-on="true"]{pointer-events:auto}
+.screen-inner{padding:18px 22px 14px}.screen-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #6688c43b;padding:0 0 10px;font-size:13px;letter-spacing:.10em;font-weight:620}.screen-top span{color:#a9c3ff;letter-spacing:.13em;font-size:11px}.screen h2{font-size:27px;margin:10px 0 11px;letter-spacing:-.04em}
+.cards{display:grid;grid-template-columns:1fr;gap:7px}
+.project{appearance:none;text-align:left;color:var(--white);padding:0;overflow:hidden;font-size:21px;line-height:1.2;height:68px;display:flex;align-items:stretch}
+.project:focus-visible{outline-offset:-3px}
+.thumb{background:#0b1422;display:block;width:98px;object-fit:cover;flex:none}.thumb.nole{object-fit:contain;background:#0c0e13;padding:3px}.thumb.baseline{object-fit:contain;background:#f8f8f8}.title{flex:1;display:flex;justify-content:space-between;align-items:center;gap:7px;font-weight:650;padding:8px 13px;color:#f1f5fa}.title i{color:#b4c9ff;font-style:normal}
+.foot{position:absolute;bottom:max(15px,env(safe-area-inset-bottom));left:clamp(18px,4vw,64px);z-index:8;color:#cbd8ed;display:flex;gap:9px;align-items:center;font-size:11px;letter-spacing:.055em;text-decoration:none;text-shadow:0 2px 9px #000;min-height:37px}.foot span{border-radius:50%;border:1px solid #83a7fd;width:24px;height:24px;display:grid;place-items:center;color:#b7ccff}
+.micro{position:absolute;bottom:max(21px,env(safe-area-inset-bottom));right:clamp(18px,4vw,64px);z-index:7;font-size:11px;color:#bdcbe1;opacity:0;pointer-events:none}.micro[data-on="true"]{opacity:1;pointer-events:auto}.micro a{margin-left:12px;color:#b6caff}
+.outro h2{font-size:clamp(39px,9vw,70px)}.outro{width:min(590px,calc(100vw - 42px))}
+.rail{height:249svh;pointer-events:none}
+dialog{width:min(595px,calc(100vw - 30px));max-height:calc(100svh - 36px);color:var(--white);background:#101922;border:1px solid #537fdd94;border-radius:4px;padding:20px;box-shadow:0 24px 65px #000a}dialog::backdrop{background:#0b111cc7}dialog h2{font-size:34px}dialog[data-kind="project"]{background:linear-gradient(150deg,rgba(25,39,55,.91),rgba(13,20,29,.96) 60%);border:1px solid rgba(172,191,217,.26);box-shadow:inset 0 1px 0 rgba(221,230,241,.10),0 28px 70px rgba(0,0,0,.56);
+width:min(840px,calc(100vw - 30px));max-height:calc(100svh - 32px);padding:clamp(12px,2.2vw,24px)}
+.dialog-head{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:12px}.dialog-head h2,.dialog-head button{position:relative;z-index:1}.dialog-head h2{margin:0;line-height:1.05}.close-icon{min-width:44px;min-height:44px;border-radius:3px;background:#16253d;border:1px solid #577bba;color:#edf1f7;font-size:22px;line-height:1}
+.glass-band{display:none}.glass-band img{position:absolute;display:block;max-height:none;margin:0;max-width:none;pointer-events:none;filter:url(#studio-glass)}dialog[data-kind="project"] .glass-band{display:block;position:absolute;inset:-7px -7px -6px -7px;border-radius:6px;overflow:hidden;pointer-events:none;background:#141f2b;opacity:.94;box-shadow:inset 0 1px 0 rgba(226,237,252,.16),inset 0 -1px 0 rgba(143,177,232,.12)}.glass-band::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(207,223,241,.14),transparent 45%),linear-gradient(110deg,rgba(13,22,34,.89),rgba(18,29,44,.76));border-radius:inherit;box-shadow:inset 0 1px 1px rgba(230,241,255,.19);pointer-events:none}
+@media(prefers-reduced-motion:reduce),(prefers-reduced-transparency:reduce){.glass-band img{display:none!important}}
+dialog[data-kind="project"] #sheetCopy{margin:8px 0 13px;line-height:1.4}
+dialog[data-kind="project"] #sheetAsset video{width:var(--clip-size,100%);height:auto;aspect-ratio:var(--clip-aspect,1);max-height:none;max-width:100%;border-radius:3px;margin:14px auto 0}
+.playback{display:flex;justify-content:flex-end;padding-top:8px}.playback button{padding-inline:12px;min-height:44px}
+dialog p{font-size:14px;color:#c8d1e0}dialog video,dialog img{width:100%;max-height:49svh;object-fit:contain;background:#080d15;display:block;margin:.8em 0}
+@media (max-width:759px){.nav{gap:12px}.screen .project{font-size:20px}.micro{font-size:10px}.micro a{margin-left:7px}}
+@media (max-height:660px){h1{font-size:clamp(37px,8vw,55px)}.lead p{margin:4px 0 8px}.label{font-size:10px}.foot{bottom:11px}}
+@media(prefers-reduced-motion:reduce){.rail{height:100svh}.screen{will-change:auto}}
 
-    <!-- SEO -->
-    <meta
-      name="description"
-      content="Baseline Studio builds distinctive brands, websites, and content for ambitious businesses. Ideas built for what’s next."
-    />
+/* Shared glass: backdrop stays behind the labels; the edge catches light, not the copy. */
+:is(.primary,.secondary,.nav button,.project,.close-icon,.gallery-controls button){border:1px solid #86abf574;border-radius:6px;background:linear-gradient(152deg,#688cbf29 0%,#203f6bae 38%,#101b2cce 100%);box-shadow:inset 0 1px 0 #dceaff28,inset 0 -1px 0 #82a6df22,0 2px 6px #040a1433;-webkit-backdrop-filter:blur(8px) saturate(122%);backdrop-filter:blur(8px) saturate(122%)}
+:is(.primary,.nav button){background:linear-gradient(158deg,#5789fff2 0%,var(--blue) 42%,#153fabf0 100%);border-color:#88adffb0}
+.project{background:linear-gradient(152deg,#638bc842,#223b62d9 52%,#182c4acc)}
+:is(.primary,.secondary,.nav button,.project,.close-icon,.gallery-controls button):hover{border-color:#a4c2ff;box-shadow:inset 0 1px 0 #dceaff48,inset 0 -1px 0 #86a8ec35,0 2px 6px #040a1455}
+.gallery-controls{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:10px 0 0}
+.gallery-controls[hidden]{display:none}
+.gallery-controls button{min-height:44px;min-width:44px;padding:0 clamp(8px,2.8vw,13px);font-size:13px;color:var(--white)}
+.gallery-position{font-size:12px;white-space:nowrap;color:#c5d7ff;text-align:center;font-variant-numeric:tabular-nums}
+.gallery-controls #toggleClip{justify-self:end;min-width:57px}
+@media(prefers-reduced-transparency:reduce){:is(.primary,.secondary,.nav button,.project,.close-icon,.gallery-controls button){-webkit-backdrop-filter:none;backdrop-filter:none;background:#203656}:is(.primary,.nav button){background:#2454c7}}
+@media(max-width:430px){dialog[data-kind="project"] #sheetAsset video{margin-top:10px}}
+dialog[data-kind=quote]{width:min(520px,calc(100vw - 24px));max-height:calc(100svh - 24px);overflow:auto;overscroll-behavior:contain;background:linear-gradient(160deg,#15243a,#101922 72%);border:1px solid #537fdd94}
+dialog[data-kind=quote] h2{font-size:clamp(24px,6vw,32px)}
+dialog[data-kind=quote] #sheetAsset{display:none}
+dialog[data-kind=quote] #sheetCopy{margin:7px 0 14px;line-height:1.35}
+#sheet{overscroll-behavior:contain}
+.quote-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0}
+.quote-actions[hidden],.scrub[hidden],#backToProject[hidden]{display:none}
+.quote-actions .primary{background:#2f6bff;color:#000;border-color:#a6c0ff;font-weight:760}
+.quote-actions .secondary{background:transparent;border:1px solid #8eaef8;box-shadow:none}
+.quote-actions :is(a,button){text-align:center;min-height:44px}
+#backToProject{margin:10px 0 0}
+.scrub{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin:5px 0 0;color:#cddcff;font-size:12px;font-variant-numeric:tabular-nums}
+.scrub input{width:100%;min-width:0;min-height:34px;margin:0;accent-color:var(--blue);cursor:pointer}
+.scrub input:focus-visible{outline:2px solid #bdd2ff;outline-offset:1px}
+.gallery-controls{grid-template-columns:auto auto 1fr auto;gap:6px}
+#projectQuote{white-space:nowrap}
+@media(max-width:470px){.gallery-controls{grid-template-columns:auto 1fr auto}#projectQuote{grid-column:1/-1;min-height:44px;justify-self:stretch}}
+@media(max-width:400px){.quote-actions{grid-template-columns:1fr;gap:8px}dialog[data-kind=quote]{padding:13px}}
 
-    <!-- Typography -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
+.rate-link,.quiet-link{border:0;padding:0;background:none;color:#a8c4ff;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:.18em}
+.rate-link{font-weight:750}
+a.foot,a.foot:visited,footer.micro a,footer.micro a:visited{color:#b1c9ff}
+.rate-link:focus-visible,.quiet-link:focus-visible,#studioGuide :is(a,button,summary):focus-visible{outline:2px solid #82a8ff;outline-offset:4px}
+#studioGuide{padding:0;width:min(735px,calc(100vw - 24px));max-height:calc(100svh - 24px);border:1px solid #435d83;border-radius:12px;overscroll-behavior:contain;background:#101721;color:#edf3ff;scrollbar-color:#45649a #111827}
+#studioGuide{scroll-padding-block:var(--guide-inset,8rem) 12px}
+.guide-head{position:sticky;top:0;background:#101721;z-index:1;padding:15px 22px 11px;border-bottom:1px solid #314461}
+.guide-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#studioGuide h2{margin:0;font-size:clamp(24px,4.8vw,36px);line-height:1.12}
+.guide-menu{display:flex;gap:5px 17px;flex-wrap:wrap}
+.guide-menu button{min-height:34px}
+.guide-body{padding:2px 22px 26px}
+.guide-body section{padding:20px 0;border-bottom:1px solid #263650}
+.guide-body section:last-child{border:0}
+.guide-body h3{font-size:clamp(19px,4vw,24px);margin:0 0 8px}
+.guide-body p{margin:5px 0 0;line-height:1.5;max-width:58ch}
+.guide-body ul,.guide-body ol{padding-left:22px;margin:10px 0;color:#c8d1e0}
+.guide-body li{margin:6px 0;line-height:1.5}
+.guide-prices{margin:10px 0 14px}
+.guide-prices>div{display:grid;grid-template-columns:1fr auto;column-gap:12px;padding:11px 0;border-bottom:1px solid #263650}
+.guide-prices dt{font-weight:680}
+.guide-prices dd{margin:0;color:#b1c9ff;font-weight:690;white-space:nowrap}
+.guide-body details{margin-top:9px;padding:5px 0}
+.guide-body summary{cursor:pointer;color:#b1c9ff;min-height:32px}
+@media(max-width:440px){.guide-head{padding:12px 14px 8px}.guide-body{padding-inline:14px}.guide-prices>div{font-size:14px}.guide-menu{gap:2px 14px}}
 
-    <!-- Styles -->
-    <link rel="stylesheet" href="./style.css" />
-    <link rel="stylesheet" href="./home.css?v=editorial-projects-1" />
-    <link rel="stylesheet" href="./hero-study.css?v=mobile-2" />
-  
-<link rel="icon" type="image/svg+xml" href="./assets/images/Black%20logo.svg">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Baseline Studio">
-<meta property="og:title" content="Baseline Studio">
-<meta property="og:description" content="Baseline Studio builds distinctive brands, websites, and content for ambitious businesses. Ideas built for what’s next.">
-<meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="./first-light.css" />
-</head>
-
-  <body class="home-page">
-    <a class="skip-link" href="#main">Skip to content</a>
-
-    <div class="hp-hero-sequence hero-study">
-    <div class="hp-hero-pin">
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="./index.html" aria-label="Baseline Studio home">
-          <img
-            src="./assets/images/White%20logo.svg"
-            alt="Baseline Studio logo"
-          />
-        </a>
-
-        <button class="nav-toggle" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false" type="button">
-          <span class="nav-toggle-bar"></span>
-          <span class="nav-toggle-bar"></span>
-          <span class="nav-toggle-bar"></span>
-        </button>
-
-        <nav class="site-nav" id="primary-navigation" aria-label="Primary">
-          <a class="nav-link" href="#selected-work">Work</a>
-          <a class="nav-link" href="#hp-services-title">Services</a>
-          <a class="nav-link" href="./about.html">About</a>
-          <a class="nav-link nav-link--cta" href="./start-project.html#start-project-form">Start a project</a>
-        </nav>
-      </div>
-    </header>
-
-    <!-- Hero -->
-    <section class="hero-study-stage" aria-labelledby="hp-hero-title">
-      <h1 id="hp-hero-title" class="hero-study-sr">Baseline Studio</h1>
-      <div class="hero-study-scene" aria-hidden="true">
-        <template id="mobile-hero-frames">
-          <span data-src="./assets/hero/mobile-scroll/strip-1.webp"></span>
-          <span data-src="./assets/hero/mobile-scroll/strip-2.webp"></span>
-          <span data-src="./assets/hero/mobile-scroll/strip-3.webp"></span>
-          <span data-src="./assets/hero/mobile-scroll/strip-4.webp"></span>
-          <span data-src="./assets/hero/mobile-scroll/strip-5.webp"></span>
-          <span data-src="./assets/hero/mobile-scroll/strip-6.webp"></span>
-        </template>
-        <img class="hero-study-poster" src="./assets/hero/first-light-approved-opening.jpg" width="1280" height="720" alt="" fetchpriority="high">
-        <video class="hero-study-video" width="1440" height="810" preload="auto" muted playsinline tabindex="-1">
-          <source data-src="./assets/hero/first-light-approved-mobile.mp4" media="(max-width: 760px)" type="video/mp4">
-          <source data-src="./assets/hero/first-light-approved.mp4" type="video/mp4">
-        </video>
-      </div>
-    </section>
-
-    </div>
-    </div>
-
-    <div class="fl-page fl-below-hero"><main id="main">
-<section class="fl-section hero-study-intro" aria-labelledby="hero-study-intro-title">
-  <div class="container">
-    <h2 id="hero-study-intro-title">Ideas built for what’s next.</h2>
-    <p>Baseline Studio is a creative studio for ambitious businesses. We build brands, websites, and content systems that look exceptional and actually work.</p>
-    <div class="fl-actions"><a class="fl-lens" href="./start-project.html">Start a project</a></div>
-  </div>
-</section>
-<section class="fl-section" aria-labelledby="selected-work"><div class="container"><div class="fl-section-head"><h2 id="selected-work">Selected work</h2></div>
-<div class="fl-work-grid fl-work-grid--pair">
-<a class="fl-home-card fl-nole" id="nole-protein" href="./work/nole-protein.html" aria-labelledby="nole-card-title"><div class="fl-thumb"><img src="./assets/images/nole-homepage.png" width="2210" height="1976" alt="Nole Protein’s black and gold homepage" loading="lazy"></div><div class="fl-card-body"><h3 id="nole-card-title">Nole Protein</h3><p>A product website built around traditional pinole, designed to bring the ingredients and the story into focus.</p></div></a>
-<a class="fl-home-card fl-host" id="host-os" href="./work/host-os.html" aria-labelledby="host-card-title"><div class="fl-thumb"><img src="./assets/portfolio/host-os/dashboard.jpg" width="1120" height="754" alt="Cream and pine Host OS dashboard with sample data" loading="lazy"></div><div class="fl-card-body"><h3 id="host-card-title">Host OS</h3><p>One workspace for arrivals, departures, and turnovers. Shown with sample data.</p></div></a>
+.brand{display:flex;align-items:center;min-height:44px}
+.brand img{display:block;width:clamp(114px,34vw,159px);height:auto;filter:drop-shadow(0 2px 5px #0009)}
+@media not all and (min-width:760px) and (min-aspect-ratio:6/5){
+ @media(prefers-reduced-motion:no-preference){
+  html[data-snap="true"]:not(.studio-jump){scroll-snap-type:y mandatory}
+  html.studio-jump{overflow-y:hidden;overscroll-behavior-y:none}
+  .rail{position:relative}
+  .rail i{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start}
+  .rail i:first-child{top:0}
+  .rail i:nth-child(2){top:104.3svh;scroll-snap-stop:always}
+  .rail i:last-child{top:149svh}
+ }
+}
+/* Keep the camera stop and the laptop's work list separately scrollable. */
+.screen .screen-inner{height:100%;display:flex;flex-direction:column;min-height:0;padding-bottom:11px}
+.screen .screen-top,.screen .screen-heading{flex:none}
+.screen .screen-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0}
+.screen .screen-heading h2{margin:0}
+.screen .work-hint{margin:0;color:#c8d8f4;font-size:12px;white-space:nowrap}
+.screen .cards{min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#6b9aff #111b2b;padding:2px 8px 3px 2px;grid-auto-rows:max-content;scroll-padding-block:4px}
+.screen .cards:focus-visible{outline:2px solid #82abff;outline-offset:-2px}
+.screen .cards .project:focus-visible{outline:2px solid #97b4ff;outline-offset:-2px}
+.screen .thumb.signoff-thumb{object-fit:contain;background:#141820}
+/* Baseline surfaces: near-black first, with local pools of electric blue. The room renders are unchanged. */
+:root{--ink:#0a0a0b;--surface:#101011;--line:#ffffff24;--halo:radial-gradient(ellipse 330px 265px at 8% 1%,rgba(47,107,255,.21),transparent 76%),radial-gradient(ellipse 290px 275px at 101% 100%,rgba(47,107,255,.13),transparent 77%)}
+html,body,.world{background:var(--ink)}
+.shadows{background:linear-gradient(180deg,#070708b0 0%,transparent 15%,transparent 42%,#08080950 64%,#080809ee 100%)}
+.screen,dialog[data-kind="quote"],dialog[data-kind="project"],#studioGuide{background:var(--halo),var(--ink);border-color:#a1b8e444}
+.screen{box-shadow:inset 0 0 19px #0007}
+dialog::backdrop{background:#000b}
+.guide-head{background:#101011;border-color:var(--line)}
+.screen .cards,#studioGuide{scrollbar-color:#6b9aff #141415}
+.thumb,.screen .thumb.signoff-thumb,dialog video,dialog img{background:#09090a}
+:is(.secondary,.project,.close-icon,.gallery-controls button){background:linear-gradient(155deg,#ffffff12,#101011e0 72%);border-color:#b0c4e84d;box-shadow:inset 0 1px 0 #ffffff16,0 2px 6px #0003}
+.quote-actions .secondary{background:transparent;border-color:#8eaef8}
+dialog[data-kind="project"] .glass-band{background:#101011}
+.glass-band::after{background:linear-gradient(125deg,#94b5ff25,transparent 55%),linear-gradient(110deg,#0a0a0bec,#131315cf)}
+.guide-body section{border-color:var(--line)}
+.guide-menu button{min-height:44px;text-decoration:none}
+.guide-menu button:hover{text-decoration:underline}
+.guide-offers{list-style:none;padding:0!important;margin:14px 0!important;display:grid;gap:8px}
+.guide-offers>li{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:3px 12px;padding:12px 14px;background:#ffffff08;border:1px solid var(--line);border-radius:7px}
+.guide-body h4{margin:0;font-size:15px;color:var(--white);line-height:1.35}
+.guide-offers strong{color:#adc6ff;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:16px}
+.guide-offers p{grid-column:1/-1;margin:0}
+.guide-next{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px 16px}
+.guide-next .primary{flex:none}
+.about-line{font-weight:650;color:var(--white)}
+.guide-body details{margin:0;padding:0;border-bottom:1px solid var(--line)}
+.guide-body details p{margin:0;padding:0 0 13px}
+.guide-body summary{padding:10px 0;min-height:44px;line-height:1.55;font-weight:620}
+@media(max-width:440px){.guide-next{align-items:stretch;flex-direction:column}.guide-next .primary{align-self:flex-start}.guide-offers>li{padding:10px}.guide-menu button{min-height:44px}}
+@media(max-width:350px){.guide-menu{gap:0 11px}.guide-menu button{font-size:14px}.guide-offers strong{font-size:14px}}
+@media(prefers-reduced-transparency:reduce){:is(.secondary,.project,.close-icon,.gallery-controls button){background:#141415}}
+</style>
+<script>history.scrollRestoration='manual';</script>
+</head><body>
+<main class="world" aria-label="Baseline Studio’s virtual studio">
+<div class="vision"><img id="poster" fetchpriority="high" alt="A warmly lit studio with a Baseline Studio wall sign, a marble desk, and two lounge chairs."><img id="motion" alt="" aria-hidden="true" data-active="false"></div>
+<div class="shadows"></div>
+<header class="top"><a class="brand" href="#entry" data-go="entry"><img src="baseline-wordmark.svg" width="2568" height="412" alt="Baseline Studio"></a><nav class="nav" aria-label="Studio"><a href="#work" data-go="work">Work</a><button type="button" data-sheet="quote">Get a quote</button></nav></header>
+<section class="copy lead" id="lead" data-on="true"><span id="entry" hidden></span><h1 id="hp-hero-title">Make your<br>logo move.</h1><p>A signature ending for Reels, videos, and websites. <button type="button" class="rate rate-link" data-guide="pricing">From $125.</button></p><div class="actions"><button class="primary" type="button" data-sheet="quote">Get a quote</button><a class="secondary" href="#work" data-go="work">See the work</a></div></section>
+<section class="screen" id="display" aria-label="Selected work on the studio laptop" data-on="false" inert>
+<span id="selected-work" hidden></span><span id="work" hidden></span><span id="host-os" hidden></span><div class="screen-inner"><div class="screen-top">BASELINE STUDIO<span>PORTFOLIO</span></div><div class="screen-heading"><h2 id="laptop-work-title">Selected work</h2><p class="work-hint" aria-hidden="true">Scroll for more ↓</p></div><div class="cards" id="work-list" role="region" aria-labelledby="laptop-work-title" tabindex="0">
+<button type="button" class="project" data-sheet="baseline"><img class="thumb baseline" src="baseline-white.jpg" alt=""><span class="title">Baseline Studio <i aria-hidden="true">↗</i></span></button>
+<button type="button" class="project" data-sheet="nole"><img class="thumb nole" src="nole-project.jpg" alt=""><span class="title">Nolè Protein <i aria-hidden="true">↗</i></span></button>
+<button type="button" class="project" data-sheet="first"><img class="thumb" src="first-light.jpg" alt=""><span class="title">First Light <i aria-hidden="true">↗</i></span></button>
+<button type="button" class="project" data-sheet="signoff"><img class="thumb signoff-thumb" src="sign-off-reel.jpg" loading="lazy" width="98" height="68" alt=""><span class="title">Sign Off Like You Mean It <i aria-hidden="true">↗</i></span></button>
 </div></div></section>
-<section class="fl-section" aria-labelledby="hp-services-title"><div class="container"><div class="fl-section-head"><h2 id="hp-services-title">What we do</h2></div><div class="fl-services-grid">
-<div class="fl-service-slot"><article class="fl-service-box"><h3>Brand identity</h3><p>A clear visual system that feels like you, wherever people find it.</p></article></div>
-<div class="fl-service-slot"><article class="fl-service-box"><h3>Websites</h3><p>A useful home for your business that makes the next step obvious.</p></article></div>
-<div class="fl-service-slot"><article class="fl-service-box"><h3>Ongoing content</h3><p>Consistent creative work without it taking over your week.</p></article></div>
-</div></div></section>
-<section class="fl-section fl-home-cta" aria-labelledby="closing-title"><div class="container"><h2 id="closing-title">Tell us what you’re working on.</h2><p>We’ll help you make the way your business shows up match the quality of the work behind it.</p><div class="fl-actions"><a class="fl-lens" href="./start-project.html#start-project-form">Start a project</a><a class="fl-text-link" href="./about.html">About the studio</a></div></div></section>
-</main>
-<footer class="site-footer fl-footer"><div class="container"><p>© Baseline Studio 2026</p><nav aria-label="Footer"><a href="#selected-work">Work</a><a href="./about.html">About</a><a href="./start-project.html#start-project-form">Start a project</a></nav></div></footer></div>
-<script src="./script.js?v=editorial-projects-1" defer></script><script src="./hero-study.js?v=mobile-1" defer></script><script src="./mobile-hero-scroll.js?v=frames-1" defer></script></body></html>
+<section class="copy outro" id="outro" data-on="false" inert><span id="sign" hidden></span><h2>Sign off like<br>you mean it.</h2><button type="button" class="primary" data-sheet="quote">Get a quote</button></section>
+<a id="step" class="foot" href="#work" data-go="work"><span aria-hidden="true">↓</span> Enter the studio</a>
+<footer class="micro" id="contact" data-on="false" inert><button type="button" class="quiet-link" data-guide="pricing">Pricing &amp; FAQ</button><a href="mailto:ben@baselinestudiodesign.com">Email</a><a href="https://www.instagram.com/baseline_studio_design/" rel="noopener noreferrer" target="_blank">Instagram</a></footer>
+</main><div class="rail" aria-hidden="true"><i></i><i></i><i></i></div>
+<dialog id="studioGuide" aria-labelledby="guideTitle">
+<header class="guide-head"><div class="guide-heading"><h2 id="guideTitle">Pricing &amp; project guide</h2><button type="button" class="close-icon" id="closeGuide" aria-label="Close studio guide">×</button></div>
+<nav class="guide-menu" aria-label="Studio guide"><button type="button" class="quiet-link" data-guide-jump="pricing">Pricing</button><button type="button" class="quiet-link" data-guide-jump="process">Process</button><button type="button" class="quiet-link" data-guide-jump="about">About</button><button type="button" class="quiet-link" data-guide-jump="faq">FAQ</button></nav></header>
+<div class="guide-body">
+<section id="guide-pricing" aria-labelledby="guidePricing"><span id="hp-services-title" hidden></span><h3 id="guidePricing" tabindex="-1">Pick the right starting point</h3>
+<ul class="guide-offers">
+<li><h4>Animate your existing logo</h4><strong>$125</strong><p>Keep the logo you have. Give it a signature ending for your videos.</p></li>
+<li><h4>Refresh your logo + animate it</h4><strong>From $245</strong><p>Update the design without losing what people recognize, then bring it to life.</p></li>
+<li><h4>Design a new logo + animate it</h4><strong>From $495</strong><p>Start from scratch with a logo designed to look right both still and in motion.</p></li>
+</ul>
+<div class="guide-next"><div><h4>Need something more involved?</h4><p>For broader branding, multiple concepts, or more involved motion, I’ll quote it separately.</p></div><button type="button" class="primary" data-sheet="quote">Get a custom quote</button></div></section>
+<section id="guide-process" aria-labelledby="guideProcess"><h3 id="guideProcess" tabindex="-1">How it works</h3>
+<ol><li>Send what you have and tell me where you want the animation to appear.</li><li>I’ll confirm the scope, price, files, and delivery date before I start.</li><li>You’ll review the motion before I deliver the agreed files.</li></ol>
+<p>Working toward a launch or a post date? Include it in your inquiry so I can tell you what’s doable.</p></section>
+<section id="guide-about" aria-labelledby="guideAbout"><h3 id="guideAbout" tabindex="-1">About Baseline Studio</h3><p>I’m Ben Hornbrook. I started Baseline because too many good businesses looked average online. I started with websites, then took on brand identity and content. Today I design logos and make them move.</p><p class="about-line">Make good work look like good work.</p></section>
+<section id="guide-faq" aria-labelledby="guideFaq"><h3 id="guideFaq" tabindex="-1">Before you book</h3>
+<details><summary>Can you animate the logo I already have?</summary><p>Yes. If you like your logo as it is, start with existing-logo animation at $125. Send what you have; a vector file is ideal, but I can check the files you already use.</p></details>
+<details><summary>What if my logo needs a refresh, or I don’t have one?</summary><p>If you want to keep the core idea but update the design, choose a refresh and animation from $245. If you’re starting from scratch, a new logo with animation starts at $495.</p></details>
+<details><summary>Can I use the animation on Instagram and my website?</summary><p>Yes. Tell me where it needs to play, whether that’s a vertical Reel, a video outro, or your website. I’ll confirm which versions and file formats are included in your quote.</p></details>
+<details><summary>How soon can I get it?</summary><p>Tell me your deadline and share your logo if you have one. I’ll confirm the delivery date before I start so you can plan your post or launch.</p></details>
+<div class="guide-next"><div><h4>Ready to make your logo move?</h4><p>Tell me where you’ll use it. I can help you pick the right option.</p></div><button type="button" class="primary" data-sheet="quote">Get a quote</button></div></section>
+</div></dialog>
+<dialog id="sheet" aria-labelledby="sheetTitle" aria-describedby="sheetCopy"><div class="dialog-head"><div class="glass-band" aria-hidden="true"><img id="glassRoom" alt=""></div><h2 id="sheetTitle"></h2><button type="button" id="closeIcon" class="close-icon" aria-label="Close project">×</button></div><p id="sheetCopy"></p><div class="quote-actions" id="quoteActions" hidden><a class="primary" id="quoteEmail" href="mailto:ben@baselinestudiodesign.com?subject=Logo%20animation%20quote&amp;body=Hi%20Ben%2C%20I%E2%80%99m%20interested%20in%20a%20logo%20animation.%20Could%20you%20send%20me%20a%20quote%3F">Email Ben</a><a class="secondary" href="https://ig.me/m/baseline_studio_design" target="_blank" rel="noopener noreferrer">DM on Instagram</a></div><button id="backToProject" type="button" class="secondary" hidden>Back to project</button><div id="sheetAsset"></div><div id="scrubRow" class="scrub" hidden><input id="clipProgress" type="range" min="0" max="0" step=".01" value="0" aria-label="Seek video" disabled><span id="clipTime" aria-hidden="true">0:00 / 0:00</span></div><div class="gallery-controls" id="galleryControls" role="group" aria-label="Project gallery" hidden><div><button id="prevProject" type="button" aria-label="Previous project">←</button> <button id="nextProject" type="button" aria-label="Next project">→</button></div><div class="gallery-position" id="galleryPosition" aria-live="polite"></div><button id="toggleClip" type="button">Pause</button><button id="projectQuote" type="button" class="primary">Get a quote</button></div></dialog>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><filter id="studio-glass" x="-3%" y="-3%" width="106%" height="106%">
+<feTurbulence type="fractalNoise" baseFrequency=".004 .020" numOctaves="1" seed="4" result="refraction"/>
+<feDisplacementMap in="SourceGraphic" in2="refraction" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+</filter></defs></svg>
+<script defer src="assets.js"></script><script defer src="studio.js"></script>
+</body></html>

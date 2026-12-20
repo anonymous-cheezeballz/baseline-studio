@@ -6,7 +6,9 @@ const root = resolve('website');
 const output = resolve('dist');
 const entries = ['index.html', 'portfolio.html', 'about.html', 'start-project.html', 'thanks.html', '404.html',
   ...readdirSync(resolve(root, 'work')).filter(p => p.endsWith('.html')).map(p => `work/${p}`)];
-const queue = entries.map(p => resolve(root, p));
+// Preserve earlier public resources; runtime-loaded frames and videos have no HTML src.
+const supplemental = JSON.parse(readFileSync(new URL('./studio-public.json', import.meta.url), 'utf8'));
+const queue = [...entries, ...supplemental].map(p => resolve(root, p));
 const files = new Set();
 const errors = [];
 const anchors = [];
